@@ -116,7 +116,7 @@ Token mit einer `.mcp.json`-Vorlage, eingesetzt wird er, wo der Nutzer will.
 | Variable | Pflicht | Inhalt |
 |---|---|---|
 | `CLAUDE_ENVIRONMENT_SECRET` | ja | Environment-Key aus claude.ai → Cloud environments |
-| `ARTIFACTURE_PROJECT_TOKEN` | ja | Projekt-Token (`art_…`) des virtuellen Members; legt das Projekt fest und autorisiert. Der Member braucht einen Sitz. |
+| `ARTIFACTURE_PROJECT_TOKEN` | ja | Projekt-Token (`art_…`) des virtuellen Members; legt das Projekt fest und autorisiert. Ein AI-Teammate belegt keinen Sitz (ADR-040). |
 | `ARTIFACTURE_API_URL` | nein | Setzt der Bereitstellungs-Job (aus `ARTIFACTURE_RUNNER_API_URL` der Plattform); Default `https://artifacture.ai` |
 | `ARTIFACTURE_MCP_URL` | nein | Default `$ARTIFACTURE_API_URL/mcp` |
 | `ARTIFACTURE_WORKSPACE_PATH` | nein | Default `/workspace/project` |
