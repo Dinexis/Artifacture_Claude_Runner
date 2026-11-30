@@ -143,13 +143,16 @@ für die Repos des Projekts liefert er bei Bedarf:
 
 Ein Runner arbeitet damit für genau ein Artifacture-Projekt. Einen GitHub-Account oder -Token braucht er nicht:
 den Git-Zugang holt der Credential-Helper bei jeder Git-Operation frisch bei Artifacture
-(`GET /api/runner/git-credential`) — ein Installation-Token der GitHub App, die der Tenant in Artifacture
-hinterlegt hat (Einstellungen → Git-Zugang), begrenzt auf die Repos des
-Projekts, eine Stunde gültig, nirgends abgelegt (ADR-039 §12). Voraussetzung: die Repos sind in der
+(`GET /api/runner/git-credential`) — ein Installation-Token der Artifacture-App für die Installation, mit der
+der Tenant seinen Arbeitsbereich verbunden hat (Einstellungen → Git-Zugang → „GitHub verbinden“), begrenzt auf
+die Repos des Projekts, eine Stunde gültig, nirgends abgelegt (ADR-039 §12). Voraussetzung: die Repos sind in der
 Installation der App freigegeben, und für Pushes auf geschützte Branches steht die App in der Bypass-Liste.
-Fehlerbilder: keine App hinterlegt → 403 `git_access_not_configured`; Repo außerhalb des Kontos der
-Installation → 422 `repo_outside_organization`; keine GitHub-Repos im Projekt → 422 `no_repositories`;
-selbst betriebenes Teammate → 403 `git_access_self_managed` (gewollt, Git regelt der Betreiber, siehe oben).
+Bei einem Fehler gibt der Helper die Meldung von Artifacture auf stderr aus (`artifacture: …`), Git zeigt sie an.
+Fehlerbilder: Arbeitsbereich nicht verbunden → 403 `git_access_not_configured`; App in der Organisation
+deinstalliert oder gesperrt → 403 `github_installation_gone` (neu verbinden); Artifacture-App auf der Plattform
+nicht hinterlegt → 503 `github_app_unavailable`; Repo außerhalb des Kontos der Installation → 422
+`repo_outside_organization`; keine GitHub-Repos im Projekt → 422 `no_repositories`; selbst betriebenes
+Teammate → 403 `git_access_self_managed` (gewollt, Git regelt der Betreiber, siehe oben).
 
 Runner-Optionen liest `claude self-hosted-runner` direkt aus der Env (Werte in ms), z. B.:
 
