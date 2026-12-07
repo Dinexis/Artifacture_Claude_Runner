@@ -19,8 +19,9 @@ FROM mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble
 
 ARG PLAYWRIGHT_VERSION
 ARG DOTNET_SDK_TAG
-# Claude Code: neuere Modelle brauchen ggf. neuere Versionen (aktuell mind. 2.1.280).
-ARG CLAUDE_CODE_VERSION=2.1.283
+# Claude Code: neuere Modelle brauchen ggf. neuere Versionen. Anheben auf die neueste Version aus
+# https://downloads.claude.ai/claude-code-releases/latest (bzw. /stable), exakt gepinnt.
+ARG CLAUDE_CODE_VERSION=2.1.337
 ARG GH_VERSION=2.104.0
 ARG RAILWAY_CLI_VERSION=5.74.0
 ARG NEONCTL_VERSION=9.4.0
